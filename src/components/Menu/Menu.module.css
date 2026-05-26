@@ -1,0 +1,203 @@
+.menu {
+  position: relative;
+  min-height: 100vh;
+  background-color: var(--color-black);
+  display: flex;
+  align-items: center;
+  padding: 6rem 0;
+  overflow: hidden;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 4rem;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  font-weight: 600;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  margin-bottom: 4rem;
+  color: var(--color-red);
+  text-shadow: 0 0 15px currentColor;
+  text-align: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.card {
+  position: relative;
+  background: rgba(20, 20, 20, 0.4);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--color-red-transparent);
+  border-radius: 2px;
+  padding: 2rem;
+  overflow: hidden;
+  transition: all var(--transition-speed) ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.cardGlow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  opacity: 0.7;
+  filter: blur(2px);
+}
+
+.cardTitle {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 0.8rem;
+  position: relative;
+  z-index: 1;
+}
+
+.cardDesc {
+  font-family: var(--font-primary);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+  margin-bottom: 1.5rem;
+  flex-grow: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.cardFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.cardPrice {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--color-red);
+  text-shadow: 0 0 8px currentColor;
+}
+
+.cardOrder {
+  font-size: 1.5rem;
+  color: var(--color-text-secondary);
+  transition: transform var(--transition-speed) ease;
+}
+
+.card:hover .cardOrder {
+  transform: translateX(5px);
+  color: var(--color-red);
+}
+
+/* Декоративный фон */
+.menu::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 50%;
+  height: 50%;
+  background: radial-gradient(circle at bottom right, var(--color-red-transparent), transparent 70%);
+  pointer-events: none;
+}
+
+/* Дополнительный декор для Menu */
+.menu::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 200px;
+  background: linear-gradient(to top, var(--color-red-transparent), transparent);
+  opacity: 0.2;
+  z-index: 1;
+}
+
+.card:hover .cardGlow {
+  opacity: 1;
+  filter: blur(8px);
+  height: 100%;
+  transition: all 0.5s ease;
+}
+
+.card:hover {
+  transform: scale(1.02) rotate(0.5deg);
+}
+
+.floatingLine1, .floatingLine2 {
+  position: absolute;
+  width: 200%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-red), transparent);
+  opacity: 0.2;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.floatingLine1 {
+  top: 20%;
+  left: -50%;
+  transform: rotate(-20deg);
+  animation: slideLine1 20s infinite linear;
+}
+
+.floatingLine2 {
+  bottom: 30%;
+  right: -50%;
+  transform: rotate(15deg);
+  animation: slideLine2 18s infinite linear;
+}
+
+@keyframes slideLine1 {
+  from { transform: translateX(-30%) rotate(-20deg); }
+  to { transform: translateX(30%) rotate(-20deg); }
+}
+
+@keyframes slideLine2 {
+  from { transform: translateX(30%) rotate(15deg); }
+  to { transform: translateX(-30%) rotate(15deg); }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1.5rem;
+  }
+
+  .title {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .card {
+    padding: 1.5rem;
+  }
+
+  .cardTitle {
+    font-size: 1.5rem;
+  }
+}

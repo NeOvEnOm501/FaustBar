@@ -1,0 +1,90 @@
+.decor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.circle1 {
+  position: absolute;
+  top: 20%;
+  left: 10%;
+  width: 60vmax;
+  height: 60vmax;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, var(--color-red-transparent), transparent 70%);
+  filter: blur(40px);
+  opacity: 0.15;
+}
+
+.circle2 {
+  position: absolute;
+  bottom: 10%;
+  right: 5%;
+  width: 80vmin;
+  height: 80vmin;
+  border-radius: 50%;
+  background: radial-gradient(circle at 70% 70%, var(--color-burgundy), transparent 70%);
+  filter: blur(60px);
+  opacity: 0.1;
+}
+
+.grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(139, 0, 0, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 0, 0, 0.05) 1px, transparent 1px);
+  background-size: 50px 50px;
+  opacity: 0.3;
+}
+
+.line1, .line2 {
+  position: absolute;
+  width: 200%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-red), transparent);
+  opacity: 0.2;
+  transform: rotate(-30deg);
+}
+
+.line1 {
+  top: 30%;
+  left: -50%;
+  animation: slideLine 30s infinite linear;
+}
+
+.line2 {
+  bottom: 30%;
+  right: -50%;
+  transform: rotate(20deg);
+  animation: slideLineReverse 25s infinite linear;
+}
+
+@keyframes slideLine {
+  from { transform: translateX(-50%) rotate(-30deg); }
+  to { transform: translateX(50%) rotate(-30deg); }
+}
+
+@keyframes slideLineReverse {
+  from { transform: translateX(50%) rotate(20deg); }
+  to { transform: translateX(-50%) rotate(20deg); }
+}
+
+@media (max-width: 768px) {
+  .circle1, .circle2 {
+    width: 80vmin;
+    height: 80vmin;
+  }
+
+  .grid {
+    background-size: 30px 30px;
+  }
+}
